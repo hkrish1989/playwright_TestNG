@@ -64,11 +64,12 @@ public class UserApiTest {
         Map<String, String> headers = new HashMap<>();
         headers.put("Accept", "application/json");
         // headers.put("Authorization", "Bearer " + System.getenv("API_TOKEN"));
+        //  .setBaseURL("https://jsonplaceholder.typicode.com")
 
         // Initialize the APIRequestContext with base URL
         request = playwright.request().newContext(
             new APIRequest.NewContextOptions()
-                .setBaseURL("https://jsonplaceholder.typicode.com")
+                .setBaseURL("https://demoqa.com")
                 .setExtraHTTPHeaders(headers)
         );
     }
@@ -144,6 +145,35 @@ public class UserApiTest {
         APIResponse deleteRes = request.delete("/posts/1");
         assertEquals(200, deleteRes.status());
     }
-    
+    @Test
+    void newdemoAPIPOST() {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("userName", "testUser_496");
+        payload.put("password", "Password@123");
+      
+
+        APIResponse response = request.post("/Account/v1/User",
+            RequestOptions.create().setData(payload)
+        );
+
+        assertEquals(201, response.status());
+        System.out.println("Response: " + response.text());
+        
+        JsonObject updatedBody = gson.fromJson(response.text(), JsonObject.class); 
+        String userId = updatedBody.get("userID").getAsString();
+        
+        APIResponse tokenRes = request.post("/Account/v1/GenerateToken", 
+        	    RequestOptions.create().setData(payload));
+        	System.out.println("Token Response: " + tokenRes.text());
+        	
+        APIResponse getResp = request.get("/Account/v1/User{"+userId+"}");
+        assertEquals(200, getResp.status());
+        System.out.println(getResp.status());
+        System.out.println("Response: " + getResp.text());
+
+       // JsonObject responseBody = gson.fromJson(response.text(), JsonObject.class);
+       // assertEquals("Playwright Java API", responseBody.get("title").getAsString());
+       // assertTrue(responseBody.has("id"));
+    }
     
 }
