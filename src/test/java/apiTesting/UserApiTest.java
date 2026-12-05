@@ -27,6 +27,35 @@ public class UserApiTest {
     private APIRequestContext request;
     private final Gson gson = new Gson();
 
+    //Multi -threading support using ThreadLocal
+    private static final ThreadLocal<Playwright> playwrightThread = new ThreadLocal<>();
+    private static final ThreadLocal<APIRequestContext> requestThread = new ThreadLocal<>();
+
+    public static void initContext(String baseUrl, Map<String, String> headers) {
+        Playwright pw = Playwright.create();
+        APIRequestContext ctx = pw.request().newContext(
+            new APIRequest.NewContextOptions()
+                .setBaseURL(baseUrl)
+                .setExtraHTTPHeaders(headers)
+        );
+        playwrightThread.set(pw);
+        requestThread.set(ctx);
+    }
+    public static APIRequestContext getRequest() {
+        return requestThread.get();
+    }
+
+    public static void disposeContext() {
+        if (requestThread.get() != null) {
+            requestThread.get().dispose();
+            requestThread.remove();
+        }
+        if (playwrightThread.get() != null) {
+            playwrightThread.get().close();
+            playwrightThread.remove();
+        }
+    }
+    //til here .........................
     @BeforeClass
     void setup() {
         playwright = Playwright.create();
