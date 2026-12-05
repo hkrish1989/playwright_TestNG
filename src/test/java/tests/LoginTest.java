@@ -1,5 +1,9 @@
 package tests;
 
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
@@ -60,6 +64,40 @@ public class LoginTest {
 		}
         
       
+    }
+    
+    @Test
+    public void mapValidation() {
+    	String input = "swiss";
+        Map<Character, Integer> map = new LinkedHashMap<>();
+
+        // Step 1: Count occurrences while keeping insertion order
+        for (char ch : input.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        // Step 2: Find the first entry with count == 1
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            if (entry.getValue() == 1) {
+                System.out.println("First non-repeating character: " + entry.getKey());
+                break;
+            }
+        }
+        
+        
+        
+        input = "automation";
+        Map<Character, Integer> countMap = new HashMap<>();
+
+        for (char ch : input.toCharArray()) {
+            countMap.put(ch, countMap.getOrDefault(ch, 0) + 1);
+        }
+
+        // Print results
+        for (Map.Entry<Character, Integer> entry : countMap.entrySet()) {
+            System.out.println(entry.getKey() + " : " + entry.getValue());
+        }
+    
     }
     /*
     @AfterClass

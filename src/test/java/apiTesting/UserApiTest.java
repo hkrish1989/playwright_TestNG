@@ -148,7 +148,7 @@ public class UserApiTest {
     @Test
     void newdemoAPIPOST() {
         Map<String, Object> payload = new HashMap<>();
-        payload.put("userName", "testUser_496");
+        payload.put("userName", "testUser_586");
         payload.put("password", "Password@123");
       
 
@@ -166,10 +166,16 @@ public class UserApiTest {
         	    RequestOptions.create().setData(payload));
         	System.out.println("Token Response: " + tokenRes.text());
         	
+        	userId ="testUser_596";
         APIResponse getResp = request.get("/Account/v1/User{"+userId+"}");
         assertEquals(200, getResp.status());
         System.out.println(getResp.status());
         System.out.println("Response: " + getResp.text());
+        
+        APIResponse getBook = request.get("/BookStore/v1/Books");
+        assertEquals(200, getBook.status());
+        System.out.println(getBook.status());
+        System.out.println("Response: " + getBook.text());
 
        // JsonObject responseBody = gson.fromJson(response.text(), JsonObject.class);
        // assertEquals("Playwright Java API", responseBody.get("title").getAsString());
