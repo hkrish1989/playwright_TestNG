@@ -155,7 +155,6 @@ public class LoginTest {
 			if(numMap.containsKey(complement)) {
 				System.out.println("Pair found: " + nums[i] + " and " + complement);
 				System.out.println("Indices: " + i + " and " + numMap.get(complement));
-			
 			}
 			numMap.put(nums[i], i);
 		}

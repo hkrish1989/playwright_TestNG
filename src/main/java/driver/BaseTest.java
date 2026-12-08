@@ -15,7 +15,9 @@ public class BaseTest {
     public void setUp() {
         // Initialize a completely new Playwright and Browser instance for each thread
         Playwright playwright = Playwright.create();
-        Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
+        Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
+        		.setChannel("chrome")
+        		.setHeadless(false));
         BrowserContext context = browser.newContext();
         Page page = context.newPage();
 
