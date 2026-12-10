@@ -12,7 +12,7 @@ public class BaseTest {
     private static final ThreadLocal<Page> pageThread = new ThreadLocal<>();
 
     	
-    public void setUp() {
+    public static void setUp() {
         // Initialize a completely new Playwright and Browser instance for each thread
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
@@ -28,7 +28,10 @@ public class BaseTest {
     }
 
     // Helper method to retrieve the thread-specific Page instance
-    public Page getPage() {
+    public static Page getPage() {
+    	if (pageThread.get() == null) {
+			setUp(); // Ensure setup is called if getPage is invoked before setUp
+		}
         return pageThread.get();
     }
 

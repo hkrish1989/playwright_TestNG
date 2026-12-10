@@ -33,8 +33,8 @@ public class LoginPage {
     }
 */
    
-    public void navigateTo() {
-        page.navigate("https://demoqa.com/");
+    public void navigateTo(String url) {
+        page.navigate(url);
     }
 
     public void waitForElement(Locator element) {

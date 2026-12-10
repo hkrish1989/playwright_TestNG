@@ -2,6 +2,7 @@ package listeners;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.MediaEntityBuilder;
 import com.aventstack.extentreports.Status;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -30,7 +31,8 @@ public class ExtentTestListener implements ITestListener {
     @Override
     public void onTestFailure(ITestResult result) {
         ExtentManager.getTest().fail(result.getThrowable());
-
+        AiTestListener aiListener = new AiTestListener();
+        aiListener.onTestFailure(result);  // Call the AI listener for additional analysis
         // Attach Base64 screenshot on failure
         WebDriver driver = DriverManager.getDriver();
         if (driver != null) {
@@ -45,6 +47,7 @@ public class ExtentTestListener implements ITestListener {
         ExtentManager.getTest().log(Status.SKIP, "Test Skipped");
         ExtentManager.unload();
     }
+ 
 
     @Override
     public void onFinish(ITestContext context) {

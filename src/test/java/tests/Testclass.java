@@ -49,7 +49,7 @@ public class Testclass {
 		
     	Page page = baseTest.getPage();// Get the thread-specific Page instance
     	LoginPage loginPage = new LoginPage(page);
-    	loginPage.navigateTo();
+    	loginPage.navigateTo("https://demoqa.com/elements");
         try {
 			loginPage.login("Different Name", "Another class address");
 		

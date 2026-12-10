@@ -38,12 +38,12 @@ public class LoginTest {
 
     }
 
-    @Test
+    @Test(groups = {"Playwright1111"})
     void testSuccessfulLogin() {
     	//baseTest.setUp(); // Initialize Playwright, Browser, Context, and Page for this thread
     	Page page = baseTest.getPage();// Get the thread-specific Page instance
     	LoginPage loginPage = new LoginPage(page);
-    	loginPage.navigateTo();
+    	loginPage.navigateTo("https://demoqa.com/elements");
         try {
 			loginPage.login("First Name", "Address detaisl from method 1");
 		
@@ -59,7 +59,7 @@ public class LoginTest {
     	//baseTest.setUp(); // Initialize Playwright, Browser, Context, and Page for this thread
     	Page page = baseTest.getPage();// Get the thread-specific Page instance
     	LoginPage loginPage = new LoginPage(page);
-    	loginPage.navigateTo();
+    	loginPage.navigateTo("https://demoqa.com/elements");
         try {
         	loginPage.login("Second Name", "Address details from method 22");
 			page.waitForTimeout(5000); // Wait for 2 seconds to observe the result
