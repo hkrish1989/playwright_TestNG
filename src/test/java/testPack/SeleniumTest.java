@@ -12,14 +12,14 @@ public class SeleniumTest {
 	
 	
 
-	@Test(groups = {"SeleniumTests1"})
+	@Test(groups = {"SeleniumTests2"})
 	public void newTest1() {
 		SeleniumPage seleniumPage = new SeleniumPage(DriverManager.getDriver());
 		seleniumPage.openPage("https://demoqa.com/");
 		seleniumPage.click();
 	}
 
-	@Test(groups = {"SeleniumTests1"})
+	@Test(groups = {"SeleniumTests2"})
 	public void newTest2() {
 		SeleniumPage seleniumPage = new SeleniumPage(DriverManager.getDriver());
 		seleniumPage.openPage("https://demoqa.com/");
