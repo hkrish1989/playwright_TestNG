@@ -12,23 +12,25 @@ public class SeleniumTest {
 	
 	
 
-	@Test(groups = {"SeleniumTests"})
+	@Test(groups = {"SeleniumTests1"})
 	public void newTest1() {
 		SeleniumPage seleniumPage = new SeleniumPage(DriverManager.getDriver());
-		seleniumPage.openPage("https://demoqa.com/");	
+		seleniumPage.openPage("https://demoqa.com/");
+		seleniumPage.click();
 	}
 
-	@Test(groups = {"SeleniumTests"})
+	@Test(groups = {"SeleniumTests1"})
 	public void newTest2() {
 		SeleniumPage seleniumPage = new SeleniumPage(DriverManager.getDriver());
 		seleniumPage.openPage("https://demoqa.com/");
 		seleniumPage.click();
 	}
 
-	@Test(groups = {"SeleniumTests"})
+	@Test(groups = {"SeleniumTests1"})
 	public void newTest3() {
 		SeleniumPage seleniumPage = new SeleniumPage(DriverManager.getDriver());
 		seleniumPage.openPage("https://demoqa.com/");	
+		seleniumPage.click();
 	}
 
 	@Test(groups = {"SeleniumTests"})

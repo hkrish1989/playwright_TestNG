@@ -187,7 +187,22 @@ public class LoginTest {
     	}
     	System.out.println("Last value: " + list);
     	
+    	int[] freq = new int[26]; // For lowercase 'a' to 'z'
+    	String a="abcde";
+    	String b = "cdefg";
+
+        for (char ch : a.toCharArray()) freq[ch - 'a']++;
+        for (char ch : b.toCharArray()) freq[ch - 'a']--;
+
+        int deletions = 0;
+        for (int count : freq) {
+            deletions += Math.abs(count); // Sum of unmatched character differences
+        }
+        for (int count : freq) {
+        	 System.out.println("Character difference count: " + count);
+        }
     	
+        System.out.println("Minimum deletions to make anagrams: " + deletions);
     }
     
     

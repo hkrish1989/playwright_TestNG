@@ -6,6 +6,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import driver.DriverManager;
+import report.ExtentManager;
 
 public class SeleniumPage {
 
@@ -23,6 +24,8 @@ public class SeleniumPage {
 	public WebElement element1;
 	public void click() {
 		element1.sendKeys("test");
+		ExtentManager.getTest().info("Entered username and clicked login");
+		ExtentManager.getTest().pass("Entered username and clicked login");
 		
 	}
 	
