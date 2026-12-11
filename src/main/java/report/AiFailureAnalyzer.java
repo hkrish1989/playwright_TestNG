@@ -63,9 +63,11 @@ public class AiFailureAnalyzer {
                            .path("content").path("parts").get(0)
                            .path("text").asText();
             } else {
+            	System.out.println("AI Analysis failed with status: " + response.statusCode() + ", body: " + response.body());
                 return "AI Analysis failed (HTTP " + response.statusCode() + ")";
             }
         } catch (Exception e) {
+        	System.out.println("AI Analysis error: " + e.getMessage());
             return "AI Analysis error: " + e.getMessage();
         }
     }

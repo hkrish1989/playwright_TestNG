@@ -24,6 +24,7 @@ public class TestResultListener implements ITestListener {
             File targetFile = new File(System.getProperty("user.dir") + "/target/screenshots/" + screenshotName);
             
             try {
+            	
                 FileUtils.copyFile(srcFile, targetFile);
                 System.out.println("Screenshot captured for failed test: " + result.getName());
             } catch (IOException e) {

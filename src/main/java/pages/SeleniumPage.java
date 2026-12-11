@@ -11,6 +11,7 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import driver.DriverManager;
 import java.time.Duration;
@@ -49,6 +50,10 @@ public class SeleniumPage {
 		}
 		
 		
+	}
+	public WebElement explicitWaitElement(WebElement ele) {
+		WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(200));
+		return wait.until(ExpectedConditions.elementToBeClickable(ele));
 	}
 	public WebElement waitforElement(WebElement element) {
 		// Implement your wait logic here, e.g., WebDriverWait
