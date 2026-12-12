@@ -1,0 +1,12 @@
+[
+  {
+    "username": "user1@example.com",
+    "password": "Password@123",
+    "expectedTitle": "Dashboard"
+  },
+  {
+    "username": "user2@example.com",
+    "password": "Password@456",
+    "expectedTitle": "Admin Portal"
+  }
+]

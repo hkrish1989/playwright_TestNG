@@ -144,7 +144,12 @@ public class LoginTest {
 				map1.remove(ch);
 			}
     	}
-    	System.out.println("After processing both strings, map contents: " + map1);
+    	if(map1.isEmpty()) {
+    		System.out.println("Both the string are anagram: " + map1);
+    	}else {
+    		System.out.println("After processing both strings, map contents: " + map1);
+    	}
+    	
     	
     	int[] nums = {5,4,2,6,7,8,9};
     	int target = 9;
